@@ -11,8 +11,8 @@ interface EventJson {
 
 const DEFAULT_YEAR = 2026;
 
-// Order: first events.csv, then events.sept-nov.csv
-const INPUT_FILES = ["Cape Transport Log 2026 (csv).csv"];
+
+const INPUT_FILES = [" "]; //change file name here!!!!
 
 function main() {
   const results: EventJson[] = [];
@@ -44,7 +44,6 @@ function main() {
 }
 
 function parseLine(line: string, index: number, sourceFile: string): EventJson | null {
-  // Require: MM-DD @ HHHHl  <location> to <location>
   const isEventRow =
     /\d{1,2}-\d{1,2}\s*@\s*\d{3,4}L/i.test(line) &&
     /\s+\S.*?\s+to\s+\S/i.test(line);
@@ -71,7 +70,7 @@ function parseLine(line: string, index: number, sourceFile: string): EventJson |
     Date.UTC(DEFAULT_YEAR, month - 1, day, hour, minute, 0)
   );
 
-  // Duration parsing
+
   let durationMinutes = 0;
   const durationPattern = /(\d+)\s*(Hr|Hour|Hours|Min|Minute|Minutes)/gi;
 
@@ -88,7 +87,6 @@ function parseLine(line: string, index: number, sourceFile: string): EventJson |
 
   const end = new Date(start.getTime() + durationMinutes * 60_000);
 
-  // Escort / Bridge logic
   let statustype = "ESCORT REQUIRED";
   let statusvalue = "Escorted by CCSFS Security";
 
