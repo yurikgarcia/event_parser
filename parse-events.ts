@@ -12,7 +12,7 @@ interface EventJson {
 const DEFAULT_YEAR = 2026;
 
 
-const INPUT_FILES = [" "]; //change file name here!!!!
+const INPUT_FILES = [" "]; //change file name here!!!!!
 
 function main() {
   const results: EventJson[] = [];
